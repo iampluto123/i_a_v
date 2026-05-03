@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royalty Investment - Deposits</title>
+    <link rel="shortcut icon" href="logo.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        /* Custom styles for professional look */
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);
+        }
+
+        .sidebar-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-left: 4px solid #3b82f6;
+            color: #3b82f6;
+        }
+
+        .brand-orange {
+            color: #f97316;
+        }
+
+        .deposit-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-method {
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        .payment-method.selected {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.3);
+        }
+
+        .status-pending {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .status-failed {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+
+    <div id="sidebar"
+        class="fixed left-0 top-0 h-full w-64 bg-gray-800 shadow-2xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-50 sidebar-transition">
+
+        <div class="flex items-center justify-between p-6 border-b border-gray-700">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center">
+                    <i class="fas fa-chart-line text-white text-sm"></i>
+                </div>
+                <h1 class="text-xl font-bold brand-orange">Royalty Investment</h1>
+            </div>
+            <button id="close-sidebar" class="lg:hidden text-gray-400 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="mt-6">
+            <ul class="space-y-2 px-4">
+                <li>
+                    <a href="dashboard.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-tachometer-alt w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="deposits.html"
+                        class="nav-item active flex items-center space-x-3 p-3 rounded-lg transition-all duration-200">
+                        <i class="fas fa-wallet w-5"></i>
+                        <span>Deposits</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="history.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-exchange-alt w-5"></i>
+                        <span>History</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="investments.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span>Investments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="withdrawals.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-money-bill-wave w-5"></i>
+                        <span>Withdrawals</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    </div>
+
+    <div class="lg:ml-64 min-h-screen">
+        <header class="bg-gray-800 shadow-lg border-b border-gray-700">
+            <div class="flex items-center justify-between p-4">
+                <div class="flex items-center space-x-4">
+                    <button id="menu-toggle" class="lg:hidden text-gray-400 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-xl font-semibold">Deposits</h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-400">
+                        Balance: <span class="text-blue-400 font-semibold" id="user-balance">$</span>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+      
+        <main class="p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+                <div class="lg:col-span-2">
+                    <div class="deposit-card rounded-xl p-6">
+               
+                        <div class="mb-6">
+                            <h4 class="text-lg font-medium mb-4">Send Deposit to Crypto Wallet</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+
+                                <div class="p-4 rounded-lg bg-gray-800 text-white shadow-lg">
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <div
+                                            class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center">
+                                            <i class="fab fa-bitcoin text-white text-lg"></i>
+                                        </div>
+                                        <div class="text-lg font-semibold">Bitcoin (BTC)</div>
+                                    </div>
+                                    <div class="text-sm text-gray-400">Send BTC to this address:</div>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <div id="btc-address" class="font-mono text-sm break-all text-yellow-300">
+                                            bc1q9dqhd6a90v7v8pgh9atfvle564p3t3usqeh8dy 
+                                        </div>
+                                        <button onclick="copyToClipboard('btc-address')"
+                                            class="ml-3 text-sm text-blue-400 hover:underline">
+                                            Copy
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-lg bg-gray-800 text-white shadow-lg">
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <div
+                                            class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center">
+                                            <i class="fab fa-ethereum text-white text-lg"></i>
+                                        </div>
+                                        <div class="text-lg font-semibold">Ethereum (ETH)</div>
+                                    </div>
+                                    <div class="text-sm text-gray-400">Send ETH to this address:</div>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <div id="eth-address" class="font-mono text-sm break-all text-purple-300">
+                                            0xA72DE6C2E54D28c0108B208131d58757867E0505
+                                        </div>
+                                        <button onclick="copyToClipboard('eth-address')"
+                                            class="ml-3 text-sm text-blue-400 hover:underline">
+                                            Copy
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 rounded-lg bg-gray-800 text-white shadow-lg">
+                                    <div class="flex items-center space-x-3 mb-3">
+                                        <div
+                                            class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
+                                            <svg class="h-5 w-5" fill="none" viewBox="0 0 128 128"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <linearGradient id="solana-gradient" x1="0" y1="0" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#9945FF" />
+                                                    <stop offset="50%" stop-color="#14F195" />
+                                                    <stop offset="100%" stop-color="#00FFA3" />
+                                                </linearGradient>
+                                                <path fill="url(#solana-gradient)"
+                                                    d="M104.2 27.6c1.6-1.5.5-4-1.7-4H25.5c-.6 0-1.2.2-1.6.6L6.8 37.2c-1.6 1.5-.5 4 1.7 4h77.1c.6 0 1.2-.2 1.6-.6l17-13zM104.2 66.8c1.6-1.5.5-4-1.7-4H25.5c-.6 0-1.2.2-1.6.6L6.8 76.4c-1.6 1.5-.5 4 1.7 4h77.1c.6 0 1.2-.2 1.6-.6l17-13zM23.9 101.2c-.6 0-1.2.2-1.6.6l-17 13c-1.6 1.5-.5 4 1.7 4h77.1c.6 0 1.2-.2 1.6-.6l17-13c1.6-1.5.5-4-1.7-4H23.9z" />
+                                            </svg>
+                                        </div>
+                                        <div class="text-lg font-semibold">Solana (SOL)</div>
+                                    </div>
+                                    <div class="text-sm text-gray-400">Send SOL to this address:</div>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <div id="sol-address" class="font-mono text-sm break-all text-orange-300">
+                                            3Tx5Y4yDrjNTzbSwiHotRdkPiinmR2ALpuZSrGzzuS8g
+                                        </div>
+                                        <button onclick="copyToClipboard('sol-address')"
+                                            class="ml-3 text-sm text-blue-400 hover:underline">
+                                            Copy
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+
+    <script type="module" src="./js/firebase-init.js"></script>
+    <script type="module" src="./js/balance.js"></script>
+
+    <script>
+      function copyToClipboard(t){let e=document.getElementById(t),n=e.innerText||e.textContent;navigator.clipboard.writeText(n).then(()=>{e.nextElementSibling.textContent="Copied!",setTimeout(()=>{e.nextElementSibling.textContent="Copy"},2e3)})}
+    </script>
+
+    <script>
+       const menuToggle=document.getElementById("menu-toggle"),sidebar=document.getElementById("sidebar"),closeSidebar=document.getElementById("close-sidebar"),mobileOverlay=document.getElementById("mobile-overlay");menuToggle.addEventListener("click",()=>{sidebar.classList.toggle("-translate-x-full"),mobileOverlay.classList.toggle("hidden")}),closeSidebar.addEventListener("click",()=>{sidebar.classList.add("-translate-x-full"),mobileOverlay.classList.add("hidden")}),mobileOverlay.addEventListener("click",()=>{sidebar.classList.add("-translate-x-full"),mobileOverlay.classList.add("hidden")});const depositAmount=document.getElementById("depositAmount"),quickAmountButtons=document.querySelectorAll(".quick-amount"),paymentMethods=document.querySelectorAll(".payment-method"),submitButton=document.getElementById("submitDeposit");quickAmountButtons.forEach(e=>{e.addEventListener("click",()=>{let t=e.getAttribute("data-amount");depositAmount.value=t,validateForm()})}),paymentMethods.forEach(e=>{e.addEventListener("click",()=>{paymentMethods.forEach(e=>e.classList.remove("selected")),e.classList.add("selected"),validateForm()})});
+
+    </script>
+    <script type="module">
+        import { protectPage } from './js/guard.js';
+        protectPage(); 
+    </script>
+</body>
+
+</html>

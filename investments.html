@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royalty Investment - Investments</title>
+    <link rel="shortcut icon" href="logo.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-left: 4px solid #3b82f6;
+            color: #3b82f6;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profit-positive {
+            color: #10b981;
+        }
+
+        .profit-negative {
+            color: #ef4444;
+        }
+
+        .brand-orange {
+            color: #f97316;
+        }
+
+        .bg-brand-orange {
+            background-color: #f97316;
+        }
+
+        .border-brand-orange {
+            border-color: #f97316;
+        }
+
+        .investment-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .investment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        .investment-card.popular {
+            border: 2px solid #3b82f6;
+            position: relative;
+        }
+
+        .investment-card.popular::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .invest-button {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .invest-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .invest-button:disabled {
+            background: #374151;
+            box-shadow: none;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .premium-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .vip-gradient {
+            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+        }
+
+        .elite-gradient {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        .portfolio-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .feature-list li {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .calculator-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-starter {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .badge-premium {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+
+        .badge-vip {
+            background: rgba(124, 58, 237, 0.2);
+            color: #7c3aed;
+        }
+
+        .badge-elite {
+            background: rgba(5, 150, 105, 0.2);
+            color: #059669;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+
+    <div id="sidebar"
+        class="fixed left-0 top-0 h-full w-64 bg-gray-800 shadow-2xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-50 sidebar-transition">
+      
+        <div class="flex items-center justify-between p-6 border-b border-gray-700">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center">
+                    <i class="fas fa-chart-line text-white text-sm"></i>
+                </div>
+                <h1 class="text-xl font-bold brand-orange">Royalty Investment</h1>
+            </div>
+            <button id="close-sidebar" class="lg:hidden text-gray-400 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="mt-6">
+            <ul class="space-y-2 px-4">
+                <li>
+                    <a href="dashboard.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-tachometer-alt w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                  
+                <li>
+                    <a href="deposits.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-wallet w-5"></i>
+                        <span>Deposits</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="history.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-exchange-alt w-5"></i>
+                        <span>History</span>
+                    </a>
+                </li>
+                   
+                <li>
+                    <a href="investments.html"
+                        class="nav-item active flex items-center space-x-3 p-3 rounded-lg transition-all duration-200">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span>Investments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="withdrawals.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-money-bill-wave w-5"></i>
+                        <span>Withdrawals</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                
+            </ul>
+        </nav>
+    </div>
+
+    <div class="lg:ml-64 min-h-screen">
+        <header class="bg-gray-800 shadow-lg border-b border-gray-700">
+            <div class="flex items-center justify-between p-4">
+                <div class="flex items-center space-x-4">
+                    <button id="menu-toggle" class="lg:hidden text-gray-400 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-xl font-semibold">Investment Plans</h2>
+                </div>
+               
+            </div>
+        </header>
+
+        <main class="p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+              
+                <div class="stats-card rounded-xl p-6">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-chart-pie text-white text-sm"></i>
+                        </div>
+                        <h3 class="text-sm font-medium text-gray-300">Total Investment</h3>
+                    </div>
+                    <div class="text-2xl font-bold text-blue-400" id="user-balance">$</div>
+                </div>
+
+                <div class="stats-card rounded-xl p-6">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-layer-group text-white text-sm"></i>
+                        </div>
+                        <h3 class="text-sm font-medium text-gray-300">Active Plans</h3>
+                    </div>
+                    <div class="text-2xl font-bold profit-positive" id="user-investment"></div>
+                    <div class="text-sm text-gray-400 mt-1">Across different tiers</div>
+                </div>               
+            </div>      
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+        
+                <div class="investment-card rounded-xl p-6 relative">
+                    <div class="plan-badge badge-starter">Starter</div>
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-seedling text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Starter Plan</h3>
+                        <div class="text-3xl font-bold text-blue-400 mb-2">12%</div>
+                        <div class="text-sm text-gray-400">Monthly Returns</div>
+                    </div>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Minimum Investment</span>
+                            <span class="text-white font-semibold">$1,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Maximum Investment</span>
+                            <span class="text-white font-semibold">$10,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Duration</span>
+                            <span class="text-white font-semibold">6-12 Months</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Risk Level</span>
+                            <span class="text-green-400 font-semibold">Low</span>
+                        </div>
+                    </div>
+
+                    <ul class="feature-list space-y-2 mb-6 text-sm text-gray-300">
+                        <li>Daily profit tracking</li>
+                        <li>24/7 customer support</li>
+                        <li>Monthly payouts</li>
+                        <li>Mobile app access</li>
+                        <li>Basic analytics</li>
+                    </ul>
+
+                    <button class="invest-button w-full text-white py-3 rounded-lg font-semibold">
+                        Invest Now
+                    </button>
+                </div>
+
+                <div class="investment-card popular rounded-xl p-6 relative">
+                    <div class="plan-badge badge-premium">Premium</div>
+                    <div class="text-center mb-6">
+                        <div
+                            class="w-16 h-16 premium-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-gem text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Premium Plan</h3>
+                        <div class="text-3xl font-bold text-yellow-400 mb-2">18%</div>
+                        <div class="text-sm text-gray-400">Monthly Returns</div>
+                    </div>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Minimum Investment</span>
+                            <span class="text-white font-semibold">$10,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Maximum Investment</span>
+                            <span class="text-white font-semibold">$50,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Duration</span>
+                            <span class="text-white font-semibold">12-24 Months</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Risk Level</span>
+                            <span class="text-yellow-400 font-semibold">Medium</span>
+                        </div>
+                    </div>
+
+                    <ul class="feature-list space-y-2 mb-6 text-sm text-gray-300">
+                        <li>All Starter features</li>
+                        <li>Priority customer support</li>
+                        <li>Weekly payouts</li>
+                        <li>Advanced analytics</li>
+                        <li>Portfolio diversification</li>
+                        <li>Personal account manager</li>
+                    </ul>
+
+                    <button class="invest-button w-full text-white py-3 rounded-lg font-semibold">
+                        Invest Now
+                    </button>
+                </div>
+
+                <div class="investment-card rounded-xl p-6 relative">
+                    <div class="plan-badge badge-vip">VIP</div>
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 vip-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-crown text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">VIP Plan</h3>
+                        <div class="text-3xl font-bold text-purple-400 mb-2">25%</div>
+                        <div class="text-sm text-gray-400">Monthly Returns</div>
+                    </div>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Minimum Investment</span>
+                            <span class="text-white font-semibold">$50,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Maximum Investment</span>
+                            <span class="text-white font-semibold">$200,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Duration</span>
+                            <span class="text-white font-semibold">24-36 Months</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Risk Level</span>
+                            <span class="text-orange-400 font-semibold">High</span>
+                        </div>
+                    </div>
+
+                    <ul class="feature-list space-y-2 mb-6 text-sm text-gray-300">
+                        <li>All Premium features</li>
+                        <li>VIP customer support</li>
+                        <li>Daily payouts</li>
+                        <li>Real-time market insights</li>
+                        <li>Custom investment strategies</li>
+                        <li>Exclusive market opportunities</li>
+                        <li>Tax optimization guidance</li>
+                    </ul>
+
+                    <button class="invest-button w-full text-white py-3 rounded-lg font-semibold">
+                        Invest Now
+                    </button>
+                </div>
+
+                <div class="investment-card rounded-xl p-6 relative">
+                    <div class="plan-badge badge-elite">Elite</div>
+                    <div class="text-center mb-6">
+                        <div
+                            class="w-16 h-16 elite-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-trophy text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Elite Plan</h3>
+                        <div class="text-3xl font-bold text-green-400 mb-2">35%</div>
+                        <div class="text-sm text-gray-400">Monthly Returns</div>
+                    </div>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Minimum Investment</span>
+                            <span class="text-white font-semibold">$200,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Maximum Investment</span>
+                            <span class="text-white font-semibold">Unlimited</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Duration</span>
+                            <span class="text-white font-semibold">36+ Months</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-300">Risk Level</span>
+                            <span class="text-red-400 font-semibold">Very High</span>
+                        </div>
+                    </div>
+
+                    <ul class="feature-list space-y-2 mb-6 text-sm text-gray-300">
+                        <li>All VIP features</li>
+                        <li>Dedicated support team</li>
+                        <li>Instant payouts</li>
+                        <li>Private market access</li>
+                        <li>Hedge fund opportunities</li>
+                        <li>Direct line to fund managers</li>
+                        <li>Exclusive investment webinars</li>
+                        <li>Global market access</li>
+                    </ul>
+
+                    <button class="invest-button w-full text-white py-3 rounded-lg font-semibold">
+                        Invest Now
+                    </button>
+                </div>
+            </div>
+
+          
+            </div>
+        </main>
+    </div>
+
+     <script type="module" src="./js/firebase-init.js"></script>
+    <script type="module" src="./js/loaddata.js"></script>
+
+    <script>
+       const plans={starter:{rate:12,name:"Starter"},premium:{rate:18,name:"Premium"},vip:{rate:25,name:"VIP"},elite:{rate:35,name:"Elite"}},activeInvestments=[{plan:"Premium Plan",amount:25e3,returns:4500,duration:12,startDate:"2024-01-15",status:"active",nextPayout:"2024-02-15"},{plan:"VIP Plan",amount:75e3,returns:18750,duration:24,startDate:"2023-12-01",status:"active",nextPayout:"2024-02-01"},{plan:"Starter Plan",amount:5e3,returns:600,duration:6,startDate:"2024-03-10",status:"active",nextPayout:"2024-04-10"}];document.getElementById("menu-toggle").addEventListener("click",()=>{document.getElementById("sidebar").classList.toggle("-translate-x-full"),document.getElementById("mobile-overlay").classList.toggle("hidden")}),document.getElementById("close-sidebar").addEventListener("click",()=>{document.getElementById("sidebar").classList.add("-translate-x-full"),document.getElementById("mobile-overlay").classList.add("hidden")}),document.getElementById("mobile-overlay").addEventListener("click",()=>{document.getElementById("sidebar").classList.add("-translate-x-full"),document.getElementById("mobile-overlay").classList.add("hidden")});
+    </script>
+     <script type="module">
+        import { protectPage } from './js/guard.js';
+
+        protectPage(); 
+    </script>
+</body>
+
+</html>

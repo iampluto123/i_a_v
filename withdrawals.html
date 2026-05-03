@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royalty Investment - Withdrawals</title>
+    <link rel="shortcut icon" href="logo.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        /* Custom styles for professional look */
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-left: 4px solid #3b82f6;
+            color: #3b82f6;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profit-positive {
+            color: #10b981;
+        }
+
+        .profit-negative {
+            color: #ef4444;
+        }
+
+        .brand-orange {
+            color: #f97316;
+        }
+
+        .bg-brand-orange {
+            background-color: #f97316;
+        }
+
+        .border-brand-orange {
+            border-color: #f97316;
+        }
+
+        .trading-button {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .trading-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .action-button {
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover {
+            transform: translateY(-1px);
+        }
+
+        .withdrawal-form {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .status-pending {
+            color: #f59e0b;
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .status-completed {
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .status-failed {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+
+    <div id="sidebar"
+        class="fixed left-0 top-0 h-full w-64 bg-gray-800 shadow-2xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-50 sidebar-transition">
+        <div class="flex items-center justify-between p-6 border-b border-gray-700">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center">
+                    <i class="fas fa-chart-line text-white text-sm"></i>
+                </div>
+                <h1 class="text-xl font-bold brand-orange">Royalty Investment</h1>
+            </div>
+            <button id="close-sidebar" class="lg:hidden text-gray-400 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="mt-6">
+            <ul class="space-y-2 px-4">
+                <li>
+                    <a href="dashboard.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-tachometer-alt w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="deposits.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-wallet w-5"></i>
+                        <span>Deposits</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="history.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-exchange-alt w-5"></i>
+                        <span>History</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="investments.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span>Investments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="withdrawals.html"
+                        class="nav-item active flex items-center space-x-3 p-3 rounded-lg transition-all duration-200">
+                        <i class="fas fa-money-bill-wave w-5"></i>
+                        <span>Withdrawals</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    </div>
+
+    <div class="lg:ml-64 min-h-screen">
+        <header class="bg-gray-800 shadow-lg border-b border-gray-700">
+            <div class="flex items-center justify-between p-4">
+                <div class="flex items-center space-x-4">
+                    <button id="menu-toggle" class="lg:hidden text-gray-400 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-xl font-semibold">Withdrawals</h2>
+                </div>
+
+            </div>
+        </header>
+
+        <main class="p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="stats-card rounded-xl p-6">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-wallet text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold">Available Balance</h3>
+                    </div>
+                    <div class="text-3xl font-bold text-blue-400" id="user-balance">$</div>
+                </div>
+
+                <div class="stats-card rounded-xl p-6">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-clock text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold">Pending Withdrawals</h3>
+                    </div>
+                    <div class="text-3xl font-bold text-yellow-400">$0.00</div>
+                </div>
+
+                <div class="stats-card rounded-xl p-6">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check-circle text-white"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold">Total Withdrawn</h3>
+                    </div>
+                    <div class="text-3xl font-bold profit-positive">$0.00</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="withdrawal-form rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center space-x-2">
+                        <i class="fas fa-money-bill-wave text-blue-400"></i>
+                        <span>Request Withdrawal</span>
+                    </h3>
+
+                    <form id="withdrawal-form" class="space-y-6">
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Withdrawal Method</label>
+                            <select id="withdrawal-method"
+                                class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                                required>
+                                <option value="">Select cryptocurrency</option>
+                                <option value="btc">Bitcoin (BTC)</option>
+                                <option value="eth">Ethereum (ETH)</option>
+                                <option value="sol">Solana (SOL)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Amount (USD)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">$</span>
+                                <input type="number" id="withdrawal-amount"
+                                    class="form-input w-full p-3 pl-8 rounded-lg bg-gray-800 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                                    placeholder="0.00" min="10" step="0.01" required>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-1">Minimum withdrawal: $10.00</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Wallet Address</label>
+                            <input type="text" id="wallet-address"
+                                class="form-input w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-orange-500"
+                                placeholder="Enter your wallet address" required>
+                        </div>
+
+                        <div class="flex items-center space-x-2">
+                            <input type="checkbox" id="terms"
+                                class="rounded border-gray-600 text-blue-500 focus:ring-blue-500" required>
+                            <label for="terms" class="text-sm text-gray-300">
+                                I confirm that all withdrawal details are correct and I understand the processing fees.
+                            </label>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+                            REQUEST WITHDRAWAL
+                        </button>
+                    </form>
+
+                </div>
+
+                <div class="withdrawal-form rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-6 flex items-center space-x-2">
+                        <i class="fas fa-info-circle text-blue-400"></i>
+                        <span>Withdrawal Information</span>
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-3 border-b border-gray-700">
+                            <span class="text-gray-300">Processing Time</span>
+                            <span class="text-white font-medium">1-3 Business Days</span>
+                        </div>
+
+                        <div class="flex justify-between items-center py-3 border-b border-gray-700">
+                            <span class="text-gray-300">Minimum Amount</span>
+                            <span class="text-white font-medium">$5000.00</span>
+                        </div>
+
+                        <div class="flex justify-between items-center py-3 border-b border-gray-700">
+                            <span class="text-gray-300">Maximum Amount</span>
+                            <span class="text-white font-medium">$50,000.00</span>
+                        </div>
+
+                        <div class="flex justify-between items-center py-3 border-b border-gray-700">
+                            <span class="text-gray-300">Processing Fee</span>
+                            <span class="text-white font-medium">$2.50 or 0.5%</span>
+                        </div>
+
+                        <div class="flex justify-between items-center py-3">
+                            <span class="text-gray-300">Daily Limit</span>
+                            <span class="text-white font-medium">$10,000.00</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-4 bg-blue-900 bg-opacity-50 rounded-lg">
+                        <h4 class="font-semibold text-blue-400 mb-2">Important Notes:</h4>
+                        <ul class="text-sm text-gray-300 space-y-1">
+                            <li>• Withdrawals are processed during business hours</li>
+                            <li>• Additional verification may be required for large amounts</li>
+                            <li>• Cryptocurrency withdrawals may have network fees</li>
+                            <li>• Processing times may vary based on payment method</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </main>
+    </div>
+
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-gray-800 rounded-xl p-6 max-w-md w-full mx-4 animate-fade-in">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check text-white text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Withdrawal Requested</h3>
+                <p class="text-gray-300 mb-6">Your withdrawal request has been submitted successfully. You will receive
+                    a confirmation email shortly.</p>
+                <button id="close-modal"
+                    class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition-colors">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/firebase-init.js"></script>
+    <script type="module" src="./js/balance.js"></script>
+
+    <script>
+     const menuToggle=document.getElementById("menu-toggle"),sidebar=document.getElementById("sidebar"),closeSidebar=document.getElementById("close-sidebar"),mobileOverlay=document.getElementById("mobile-overlay");menuToggle.addEventListener("click",()=>{sidebar.classList.toggle("-translate-x-full"),mobileOverlay.classList.toggle("hidden")}),closeSidebar.addEventListener("click",()=>{sidebar.classList.add("-translate-x-full"),mobileOverlay.classList.add("hidden")}),mobileOverlay.addEventListener("click",()=>{sidebar.classList.add("-translate-x-full"),mobileOverlay.classList.add("hidden")}),window.addEventListener("resize",()=>{window.innerWidth>=1024&&(sidebar.classList.remove("-translate-x-full"),mobileOverlay.classList.add("hidden"))});const withdrawalForm=document.getElementById("withdrawal-form"),successModal=document.getElementById("success-modal"),closeModal=document.getElementById("close-modal");withdrawalForm.addEventListener("submit",e=>{e.preventDefault(),document.getElementById("withdrawal-amount").value,document.getElementById("terms").checked;let s=withdrawalForm.querySelector('button[type="submit"]'),l=s.textContent;s.innerHTML='<i class="fas fa-spinner fa-spin mr-2"></i>Processing...',s.disabled=!0,setTimeout(()=>{s.innerHTML=l,s.disabled=!1,successModal.classList.remove("hidden"),withdrawalForm.reset()},2e3)}),closeModal.addEventListener("click",()=>{successModal.classList.add("hidden")});
+
+    </script>
+    <script type="module">
+        import { protectPage } from './js/guard.js';
+        protectPage(); 
+    </script>
+</body>
+
+</html>

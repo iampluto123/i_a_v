@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royalty Investment - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="shortcut icon" href="logo.png" type="image/png">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-left: 4px solid #3b82f6;
+            color: #3b82f6;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profit-positive {
+            color: #10b981;
+        }
+
+        .profit-negative {
+            color: #ef4444;
+        }
+
+        .brand-orange {
+            color: #f97316;
+        }
+
+        .bg-brand-orange {
+            background-color: #f97316;
+        }
+
+        .border-brand-orange {
+            border-color: #f97316;
+        }
+
+        .trading-button {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .trading-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .action-button {
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover {
+            transform: translateY(-1px);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden lg:hidden"></div>
+
+    <div id="sidebar"
+        class="fixed left-0 top-0 h-full w-64 bg-gray-800 shadow-2xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 z-50 sidebar-transition">
+        <div class="flex items-center justify-between p-6 border-b border-gray-700">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center">
+                    <i class="fas fa-chart-line text-white text-sm"></i>
+                </div>
+                <h1 class="text-xl font-bold brand-orange">Royalty Investment</h1>
+            </div>
+            <button id="close-sidebar" class="lg:hidden text-gray-400 hover:text-white">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <nav class="mt-6">
+            <ul class="space-y-2 px-4">
+                <li>
+                    <a href="dashboard.html"
+                        class="nav-item active flex items-center space-x-3 p-3 rounded-lg transition-all duration-200">
+                        <i class="fas fa-tachometer-alt w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="deposits.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-wallet w-5"></i>
+                        <span>Deposits</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="history.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-exchange-alt w-5"></i>
+                        <span>History</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="investments.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span>Investments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="withdrawals.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-money-bill-wave w-5"></i>
+                        <span>Withdrawals</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html"
+                        class="nav-item flex items-center space-x-3 p-3 rounded-lg transition-all duration-200 text-gray-300 hover:text-white">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="lg:ml-64 min-h-screen">
+        <header class="bg-gray-800 shadow-lg border-b border-gray-700">
+            <div class="flex items-center justify-between p-4">
+                <div class="flex items-center space-x-4">
+                    <button id="menu-toggle" class="lg:hidden text-gray-400 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <h2 class="text-xl font-semibold">Dashboard</h2>
+                </div>
+
+                <button id="signout-btn"
+                    class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Sign Out
+                </button>
+            </div>
+        </header>
+
+        <main class="p-6">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">Welcome back</h1>
+                <p class="text-gray-400">Here's what's happening with your investments today.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+                <div class="stats-card rounded-xl p-6 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-wallet text-white"></i>
+                            </div>
+                            <h3 class="text-sm font-medium text-gray-300">Account Balance</h3>
+                        </div>
+                    </div>
+                    <div id="user-balance" class="text-2xl font-bold text-blue-400">$</div>
+                </div>
+
+                <div class="stats-card rounded-xl p-6 card-hover">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-briefcase text-white"></i>
+                        </div>
+                        <h3 class="text-sm font-medium text-gray-300">Active Investments</h3>
+                    </div>
+                    <div id="user-investment" class="text-2xl font-bold text-purple-400">0</div>
+                    <div class="text-sm text-gray-400 mt-2">Portfolio value</div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-6">Recent Activity</h3>
+                <div id="recent-activity" class="space-y-4"></div>
+            </div>
+
+            <br />
+
+            <div class="bg-gray-800 rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-6">Crypto Market Overview</h3>
+                <div id="crypto-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="./js/firebase-init.js"></script>
+    <script type="module" src="./js/loaddata.js"></script>
+
+    <script>
+       const menuToggle=document.getElementById("menu-toggle"),sidebar=document.getElementById("sidebar"),closeSidebar=document.getElementById("close-sidebar"),mobileOverlay=document.getElementById("mobile-overlay");menuToggle.addEventListener("click",()=>{sidebar.classList.toggle("-translate-x-full"),mobileOverlay.classList.toggle("hidden")}),closeSidebar.addEventListener("click",()=>{sidebar.classList.add("-translate-x-full"),mobileOverlay.classList.add("hidden")}),mobileOverlay.addEventListener("click",()=>{sidebar.classList.add("-translate-x-full"),mobileOverlay.classList.add("hidden")}),window.addEventListener("resize",()=>{window.innerWidth>=1024&&(sidebar.classList.remove("-translate-x-full"),mobileOverlay.classList.add("hidden"))});
+    </script>
+
+    <script>
+       async function fetchCryptoData(){return await (await fetch("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,binancecoin,solana&order=market_cap_desc&per_page=4&page=1&sparkline=false")).json()}function formatChange(e){return`<div class="${e>=0?"text-green-400":"text-red-400"}">${e>=0?"+":""}${e.toFixed(2)}%</div>`}(async()=>{let e=document.getElementById("crypto-grid");(await fetchCryptoData()).forEach(t=>{let a=document.createElement("div");a.className="bg-gray-700 rounded-lg p-4 flex items-center justify-between",a.innerHTML=`
+                    <div class="flex items-center">
+                        <img src="${t.image}" alt="${t.name} logo" class="h-8 w-8 mr-3" />
+                        <div>
+                            <div class="text-sm text-gray-400">${t.name}</div>
+                            <div class="text-lg font-semibold">$${t.current_price.toLocaleString()}</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        ${formatChange(t.price_change_percentage_24h)}
+                        <div class="text-xs text-gray-400">$${t.price_change_24h.toLocaleString()}</div>
+                    </div>
+                `,e.appendChild(a)})})();
+    </script>
+
+    <script type="module">
+        import { protectPage } from './js/guard.js';
+        protectPage();
+    </script>
+
+    <script type="module">
+    import{signOut as t}from"https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";import{auth as i}from"./js/firebase-init.js";let signoutBtn=document.getElementById("signout-btn");signoutBtn.addEventListener("click",async()=>{try{await t(i),window.location.href="index.html"}catch(e){console.error("Error signing out:",e.message),alert("Something went wrong while signing out. Try again.")}});
+    </script>
+</body>
+
+</html>
